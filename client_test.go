@@ -78,8 +78,8 @@ func TestClient_Swap(t *testing.T) {
 		FromTokenAddress:                "11111111111111111111111111111111",
 		ToTokenAddress:                  "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB",
 		SlippagePercent:                 "1",
-		UserWalletAddress:               "FJaYEDnQoVSxVmuBX5T2FhoBaqrGnfSQ1P4RU17MFMMa",
-		SwapReceiverAddress:             "FJaYEDnQoVSxVmuBX5T2FhoBaqrGnfSQ1P4RU17MFMMa",
+		UserWalletAddress:               "4etnTf25cc6mEBYYUDhMbQw4DYQ62xrWT7CqB2ULzCS9",
+		SwapReceiverAddress:             "4etnTf25cc6mEBYYUDhMbQw4DYQ62xrWT7CqB2ULzCS9",
 		FeePercent:                      "",
 		FromTokenReferrerWalletAddress:  "",
 		ToTokenReferrerWalletAddress:    "",
@@ -107,11 +107,46 @@ func TestClient_Swap(t *testing.T) {
 	t.Logf("Swap: %+v", swap)
 }
 
+func TestClient_SwapInstruction(t *testing.T) {
+	client := createClient()
+
+	swapInstructionRequest := &SwapInstructionRequest{
+		ChainIndex:                      "501",
+		Amount:                          "1000000",
+		FromTokenAddress:                "11111111111111111111111111111111",
+		ToTokenAddress:                  "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB",
+		SlippagePercent:                 "1",
+		AutoSlippage:                    false,
+		MaxAutoSlippage:                 "",
+		UserWalletAddress:               "4etnTf25cc6mEBYYUDhMbQw4DYQ62xrWT7CqB2ULzCS9",
+		SwapReceiverAddress:             "4etnTf25cc6mEBYYUDhMbQw4DYQ62xrWT7CqB2ULzCS9",
+		FeePercent:                      "",
+		FromTokenReferrerWalletAddress:  "",
+		ToTokenReferrerWalletAddress:    "",
+		PositiveSlippagePercent:         "",
+		PositiveSlippageFeeAddress:      "",
+		DexIds:                          "",
+		ExcludeDexIds:                   "",
+		DisableRFQ:                      "",
+		DirectRoute:                     false,
+		PriceImpactProtectionPercentage: "",
+		ComputeUnitPrice:                "",
+		ComputeUnitLimit:                "",
+	}
+
+	swapInstruction, err := client.SwapInstruction(swapInstructionRequest)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	t.Logf("SwapInstruction: %+v", swapInstruction)
+}
+
 func TestClient_AllTokenBalanceByAddress(t *testing.T) {
 	client := createClient()
 
 	allTokenBalanceByAddressRequest := &AllTokenBalanceByAddressRequest{
-		Address:          "0xF292825F025c57D9AD90F15263735B06C2630867",
+		Address:          "0xA162FAcA7921f7d4627a5367c81266334B637EE6",
 		Chains:           "1,56,143,8453",
 		ExcludeRiskToken: "0",
 	}

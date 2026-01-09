@@ -18,6 +18,9 @@ const (
 	// EndpointSwap represents the API endpoint for performing swaps.
 	EndpointSwap Endpoint = "/api/v6/dex/aggregator/swap"
 
+	// EndpointSwapInstruction represents the API endpoint for fetching solana swap instructions.
+	EndpointSwapInstruction = "/api/v6/dex/aggregator/swap-instruction"
+
 	// EndpointGasPrice represents the API endpoint for fetching gas prices.
 	EndpointGasPrice Endpoint = "/api/v6/dex/pre-transaction/gas-price"
 

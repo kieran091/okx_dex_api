@@ -2,83 +2,14 @@
 package okx_dex_api
 
 // Generated mapping helpers for struct -> map[string]any using tag: json
-func (s *QuoteResponse) ToMap() map[string]any {
-	res := make(map[string]any, 12)
-	if s.ChainIndex != "" { res["chainIndex"] = s.ChainIndex }
-	res["contextSlot"] = s.ContextSlot
-	res["dexRouterList"] = s.DexRouterList
-	if s.EstimateGasFee != "" { res["estimateGasFee"] = s.EstimateGasFee }
-	res["fromToken"] = s.FromToken
-	if s.FromTokenAmount != "" { res["fromTokenAmount"] = s.FromTokenAmount }
-	if s.PriceImpactPercent != "" { res["priceImpactPercent"] = s.PriceImpactPercent }
-	if s.Router != "" { res["router"] = s.Router }
-	if s.SwapMode != "" { res["swapMode"] = s.SwapMode }
-	res["toToken"] = s.ToToken
-	if s.ToTokenAmount != "" { res["toTokenAmount"] = s.ToTokenAmount }
-	if s.TradeFee != "" { res["tradeFee"] = s.TradeFee }
-	return res
-}
-
-func (s *GasPriceResponse) ToMap() map[string]any {
+func (s *Config) ToMap() map[string]any {
 	res := make(map[string]any, 6)
-	if s.Normal != "" { res["normal"] = s.Normal }
-	if s.Min != "" { res["min"] = s.Min }
-	if s.Max != "" { res["max"] = s.Max }
-	res["supportEip1559"] = s.SupportEip1559
-	res["eip1559Protocol"] = s.Eip1559Protocol
-	res["priorityFee"] = s.PriorityFee
-	return res
-}
-
-func (s *CurrentPriceResponse) ToMap() map[string]any {
-	res := make(map[string]any, 4)
-	if s.ChainIndex != "" { res["chainIndex"] = s.ChainIndex }
-	if s.TokenContractAddress != "" { res["tokenContractAddress"] = s.TokenContractAddress }
-	if s.Time != "" { res["time"] = s.Time }
-	if s.Price != "" { res["price"] = s.Price }
-	return res
-}
-
-func (s *TokenBalanceByAddressResponse) ToMap() map[string]any {
-	res := make(map[string]any, 1)
-	res["tokenAssets"] = s.TokenAssets
-	return res
-}
-
-func (s *Client) ToMap() map[string]any {
-	res := make(map[string]any, 0)
-	return res
-}
-
-func (s *CurrentPriceRequest) ToMap() map[string]any {
-	res := make(map[string]any, 2)
-	if s.ChainIndex != "" { res["chainIndex"] = s.ChainIndex }
-	if s.TokenContractAddress != "" { res["tokenContractAddress"] = s.TokenContractAddress }
-	return res
-}
-
-func (s *AllTokenBalanceByAddressResponse) ToMap() map[string]any {
-	res := make(map[string]any, 1)
-	res["tokenAssets"] = s.TokenAssets
-	return res
-}
-
-func (s *TokenBalanceByAddressRequest) ToMap() map[string]any {
-	res := make(map[string]any, 3)
-	if s.Address != "" { res["address"] = s.Address }
-	res["tokenContractAddresses"] = s.TokenContractAddresses
-	if s.ExcludeRiskToken != "" { res["excludeRiskToken"] = s.ExcludeRiskToken }
-	return res
-}
-
-func (s *APIError) ToMap() map[string]any {
-	res := make(map[string]any, 6)
-	res["StatusCode"] = s.StatusCode
-	if s.BizCode != "" { res["BizCode"] = s.BizCode }
-	if s.Method != "" { res["Method"] = s.Method }
-	if s.URL != "" { res["URL"] = s.URL }
-	res["Body"] = s.Body
-	res["JSON"] = s.JSON
+	if s.APIKey != "" { res["APIKey"] = s.APIKey }
+	if s.Secret != "" { res["Secret"] = s.Secret }
+	if s.Passphrase != "" { res["Passphrase"] = s.Passphrase }
+	if s.BaseURL != "" { res["BaseURL"] = s.BaseURL }
+	res["Timeout"] = s.Timeout
+	if s.ProxyURL != "" { res["ProxyURL"] = s.ProxyURL }
 	return res
 }
 
@@ -99,17 +30,28 @@ func (s *ApproveTransactionResponse) ToMap() map[string]any {
 	return res
 }
 
-func (s *QuoteRequest) ToMap() map[string]any {
-	res := make(map[string]any, 9)
+func (s *GasPriceRequest) ToMap() map[string]any {
+	res := make(map[string]any, 1)
 	if s.ChainIndex != "" { res["chainIndex"] = s.ChainIndex }
-	if s.Amount != "" { res["amount"] = s.Amount }
-	if s.SwapMode != "" { res["swapMode"] = s.SwapMode }
-	if s.FromTokenAddress != "" { res["fromTokenAddress"] = s.FromTokenAddress }
-	if s.ToTokenAddress != "" { res["toTokenAddress"] = s.ToTokenAddress }
-	if s.DexIds != "" { res["dexIds"] = s.DexIds }
-	res["directRoute"] = s.DirectRoute
-	if s.PriceImpactProtectionPercentage != "" { res["priceImpactProtectionPercentage"] = s.PriceImpactProtectionPercentage }
-	if s.FeePercent != "" { res["feePercent"] = s.FeePercent }
+	return res
+}
+
+func (s *AllTokenBalanceByAddressRequest) ToMap() map[string]any {
+	res := make(map[string]any, 3)
+	if s.Address != "" { res["address"] = s.Address }
+	if s.Chains != "" { res["chains"] = s.Chains }
+	if s.ExcludeRiskToken != "" { res["excludeRiskToken"] = s.ExcludeRiskToken }
+	return res
+}
+
+func (s *AllTokenBalanceByAddressResponse) ToMap() map[string]any {
+	res := make(map[string]any, 1)
+	res["tokenAssets"] = s.TokenAssets
+	return res
+}
+
+func (s *Client) ToMap() map[string]any {
+	res := make(map[string]any, 0)
 	return res
 }
 
@@ -144,28 +86,79 @@ func (s *SwapRequest) ToMap() map[string]any {
 	return res
 }
 
-func (s *GasPriceRequest) ToMap() map[string]any {
-	res := make(map[string]any, 1)
-	if s.ChainIndex != "" { res["chainIndex"] = s.ChainIndex }
+func (s *SwapInstructionResponse) ToMap() map[string]any {
+	res := make(map[string]any, 4)
+	res["addressLookupTableAccount"] = s.AddressLookupTableAccount
+	res["instructionLists"] = s.InstructionLists
+	res["routerResult"] = s.RouterResult
+	res["tx"] = s.Tx
 	return res
 }
 
-func (s *AllTokenBalanceByAddressRequest) ToMap() map[string]any {
+func (s *TokenBalanceByAddressRequest) ToMap() map[string]any {
 	res := make(map[string]any, 3)
 	if s.Address != "" { res["address"] = s.Address }
-	if s.Chains != "" { res["chains"] = s.Chains }
+	res["tokenContractAddresses"] = s.TokenContractAddresses
 	if s.ExcludeRiskToken != "" { res["excludeRiskToken"] = s.ExcludeRiskToken }
 	return res
 }
 
-func (s *Config) ToMap() map[string]any {
+func (s *TokenBalanceByAddressResponse) ToMap() map[string]any {
+	res := make(map[string]any, 1)
+	res["tokenAssets"] = s.TokenAssets
+	return res
+}
+
+func (s *QuoteRequest) ToMap() map[string]any {
+	res := make(map[string]any, 9)
+	if s.ChainIndex != "" { res["chainIndex"] = s.ChainIndex }
+	if s.Amount != "" { res["amount"] = s.Amount }
+	if s.SwapMode != "" { res["swapMode"] = s.SwapMode }
+	if s.FromTokenAddress != "" { res["fromTokenAddress"] = s.FromTokenAddress }
+	if s.ToTokenAddress != "" { res["toTokenAddress"] = s.ToTokenAddress }
+	if s.DexIds != "" { res["dexIds"] = s.DexIds }
+	res["directRoute"] = s.DirectRoute
+	if s.PriceImpactProtectionPercentage != "" { res["priceImpactProtectionPercentage"] = s.PriceImpactProtectionPercentage }
+	if s.FeePercent != "" { res["feePercent"] = s.FeePercent }
+	return res
+}
+
+func (s *GasPriceResponse) ToMap() map[string]any {
 	res := make(map[string]any, 6)
-	if s.APIKey != "" { res["APIKey"] = s.APIKey }
-	if s.Secret != "" { res["Secret"] = s.Secret }
-	if s.Passphrase != "" { res["Passphrase"] = s.Passphrase }
-	if s.BaseURL != "" { res["BaseURL"] = s.BaseURL }
-	res["Timeout"] = s.Timeout
-	if s.ProxyURL != "" { res["ProxyURL"] = s.ProxyURL }
+	if s.Normal != "" { res["normal"] = s.Normal }
+	if s.Min != "" { res["min"] = s.Min }
+	if s.Max != "" { res["max"] = s.Max }
+	res["supportEip1559"] = s.SupportEip1559
+	res["eip1559Protocol"] = s.Eip1559Protocol
+	res["priorityFee"] = s.PriorityFee
+	return res
+}
+
+func (s *APIError) ToMap() map[string]any {
+	res := make(map[string]any, 6)
+	res["StatusCode"] = s.StatusCode
+	if s.BizCode != "" { res["BizCode"] = s.BizCode }
+	if s.Method != "" { res["Method"] = s.Method }
+	if s.URL != "" { res["URL"] = s.URL }
+	res["Body"] = s.Body
+	res["JSON"] = s.JSON
+	return res
+}
+
+func (s *QuoteResponse) ToMap() map[string]any {
+	res := make(map[string]any, 12)
+	if s.ChainIndex != "" { res["chainIndex"] = s.ChainIndex }
+	res["contextSlot"] = s.ContextSlot
+	res["dexRouterList"] = s.DexRouterList
+	if s.EstimateGasFee != "" { res["estimateGasFee"] = s.EstimateGasFee }
+	res["fromToken"] = s.FromToken
+	if s.FromTokenAmount != "" { res["fromTokenAmount"] = s.FromTokenAmount }
+	if s.PriceImpactPercent != "" { res["priceImpactPercent"] = s.PriceImpactPercent }
+	if s.Router != "" { res["router"] = s.Router }
+	if s.SwapMode != "" { res["swapMode"] = s.SwapMode }
+	res["toToken"] = s.ToToken
+	if s.ToTokenAmount != "" { res["toTokenAmount"] = s.ToTokenAmount }
+	if s.TradeFee != "" { res["tradeFee"] = s.TradeFee }
 	return res
 }
 
@@ -173,6 +166,48 @@ func (s *SwapResponse) ToMap() map[string]any {
 	res := make(map[string]any, 2)
 	res["routerResult"] = s.RouterResult
 	res["tx"] = s.Tx
+	return res
+}
+
+func (s *SwapInstructionRequest) ToMap() map[string]any {
+	res := make(map[string]any, 21)
+	if s.ChainIndex != "" { res["chainIndex"] = s.ChainIndex }
+	if s.Amount != "" { res["amount"] = s.Amount }
+	if s.FromTokenAddress != "" { res["fromTokenAddress"] = s.FromTokenAddress }
+	if s.ToTokenAddress != "" { res["toTokenAddress"] = s.ToTokenAddress }
+	if s.SlippagePercent != "" { res["slippagePercent"] = s.SlippagePercent }
+	res["autoSlippage"] = s.AutoSlippage
+	if s.MaxAutoSlippage != "" { res["maxAutoSlippage"] = s.MaxAutoSlippage }
+	if s.UserWalletAddress != "" { res["userWalletAddress"] = s.UserWalletAddress }
+	if s.SwapReceiverAddress != "" { res["swapReceiverAddress"] = s.SwapReceiverAddress }
+	if s.FeePercent != "" { res["feePercent"] = s.FeePercent }
+	if s.FromTokenReferrerWalletAddress != "" { res["fromTokenReferrerWalletAddress"] = s.FromTokenReferrerWalletAddress }
+	if s.ToTokenReferrerWalletAddress != "" { res["toTokenReferrerWalletAddress"] = s.ToTokenReferrerWalletAddress }
+	if s.PositiveSlippagePercent != "" { res["positiveSlippagePercent"] = s.PositiveSlippagePercent }
+	if s.PositiveSlippageFeeAddress != "" { res["positiveSlippageFeeAddress"] = s.PositiveSlippageFeeAddress }
+	if s.DexIds != "" { res["dexIds"] = s.DexIds }
+	if s.ExcludeDexIds != "" { res["excludeDexIds"] = s.ExcludeDexIds }
+	if s.DisableRFQ != "" { res["disableRFQ"] = s.DisableRFQ }
+	res["directRoute"] = s.DirectRoute
+	if s.PriceImpactProtectionPercentage != "" { res["priceImpactProtectionPercentage"] = s.PriceImpactProtectionPercentage }
+	if s.ComputeUnitPrice != "" { res["computeUnitPrice"] = s.ComputeUnitPrice }
+	if s.ComputeUnitLimit != "" { res["computeUnitLimit"] = s.ComputeUnitLimit }
+	return res
+}
+
+func (s *CurrentPriceRequest) ToMap() map[string]any {
+	res := make(map[string]any, 2)
+	if s.ChainIndex != "" { res["chainIndex"] = s.ChainIndex }
+	if s.TokenContractAddress != "" { res["tokenContractAddress"] = s.TokenContractAddress }
+	return res
+}
+
+func (s *CurrentPriceResponse) ToMap() map[string]any {
+	res := make(map[string]any, 4)
+	if s.ChainIndex != "" { res["chainIndex"] = s.ChainIndex }
+	if s.TokenContractAddress != "" { res["tokenContractAddress"] = s.TokenContractAddress }
+	if s.Time != "" { res["time"] = s.Time }
+	if s.Price != "" { res["price"] = s.Price }
 	return res
 }
 

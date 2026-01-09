@@ -98,6 +98,11 @@ func (c *Client) Swap(req *SwapRequest) (*SwapResponse, error) {
 	return result[0], nil
 }
 
+func (c *Client) SwapInstruction(req *SwapInstructionRequest) (*SwapInstructionResponse, error) {
+	endpoint := parseEndpoint(c.config.BaseURL, EndpointSwapInstruction, req.ToMap())
+	return get[*SwapInstructionResponse](c, endpoint)
+}
+
 func (c *Client) GasPrice(req *GasPriceRequest) (*GasPriceResponse, error) {
 	endpoint := parseEndpoint(c.config.BaseURL, EndpointGasPrice, req.ToMap())
 	result, err := get[[]*GasPriceResponse](c, endpoint)

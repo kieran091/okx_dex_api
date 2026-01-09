@@ -205,6 +205,102 @@ type SwapResponse struct {
 	} `json:"tx"`
 }
 
+// SwapInstructionRequest represents a request to get solana swap instructions.
+type SwapInstructionRequest struct {
+	ChainIndex                      string `json:"chainIndex"`
+	Amount                          string `json:"amount"`
+	FromTokenAddress                string `json:"fromTokenAddress"`
+	ToTokenAddress                  string `json:"toTokenAddress"`
+	SlippagePercent                 string `json:"slippagePercent"`
+	AutoSlippage                    bool   `json:"autoSlippage"`
+	MaxAutoSlippage                 string `json:"maxAutoSlippage"`
+	UserWalletAddress               string `json:"userWalletAddress"`
+	SwapReceiverAddress             string `json:"swapReceiverAddress"`
+	FeePercent                      string `json:"feePercent"`
+	FromTokenReferrerWalletAddress  string `json:"fromTokenReferrerWalletAddress"`
+	ToTokenReferrerWalletAddress    string `json:"toTokenReferrerWalletAddress"`
+	PositiveSlippagePercent         string `json:"positiveSlippagePercent"`
+	PositiveSlippageFeeAddress      string `json:"positiveSlippageFeeAddress"`
+	DexIds                          string `json:"dexIds"`
+	ExcludeDexIds                   string `json:"excludeDexIds"`
+	DisableRFQ                      string `json:"disableRFQ"`
+	DirectRoute                     bool   `json:"directRoute"`
+	PriceImpactProtectionPercentage string `json:"priceImpactProtectionPercentage"`
+	ComputeUnitPrice                string `json:"computeUnitPrice"`
+	ComputeUnitLimit                string `json:"computeUnitLimit"`
+}
+
+// SwapInstructionResponse represents the response containing solana swap instructions.
+type SwapInstructionResponse struct {
+	AddressLookupTableAccount []string `json:"addressLookupTableAccount"`
+	InstructionLists          []struct {
+		Data     string `json:"data"`
+		Accounts []struct {
+			IsSigner   bool   `json:"isSigner"`
+			IsWritable bool   `json:"isWritable"`
+			Pubkey     string `json:"pubkey"`
+		} `json:"accounts"`
+		ProgramId string `json:"programId"`
+	} `json:"instructionLists"`
+	RouterResult struct {
+		ChainIndex    string `json:"chainIndex"`
+		ContextSlot   int    `json:"contextSlot"`
+		DexRouterList []struct {
+			DexProtocol struct {
+				DexName string `json:"dexName"`
+				Percent string `json:"percent"`
+			} `json:"dexProtocol"`
+			FromToken struct {
+				Decimal              string `json:"decimal"`
+				IsHoneyPot           bool   `json:"isHoneyPot"`
+				TaxRate              string `json:"taxRate"`
+				TokenContractAddress string `json:"tokenContractAddress"`
+				TokenSymbol          string `json:"tokenSymbol"`
+				TokenUnitPrice       string `json:"tokenUnitPrice"`
+			} `json:"fromToken"`
+			FromTokenIndex string `json:"fromTokenIndex"`
+			ToToken        struct {
+				Decimal              string `json:"decimal"`
+				IsHoneyPot           bool   `json:"isHoneyPot"`
+				TaxRate              string `json:"taxRate"`
+				TokenContractAddress string `json:"tokenContractAddress"`
+				TokenSymbol          string `json:"tokenSymbol"`
+				TokenUnitPrice       string `json:"tokenUnitPrice"`
+			} `json:"toToken"`
+			ToTokenIndex string `json:"toTokenIndex"`
+		} `json:"dexRouterList"`
+		EstimateGasFee string `json:"estimateGasFee"`
+		FromToken      struct {
+			Decimal              string `json:"decimal"`
+			IsHoneyPot           bool   `json:"isHoneyPot"`
+			TaxRate              string `json:"taxRate"`
+			TokenContractAddress string `json:"tokenContractAddress"`
+			TokenSymbol          string `json:"tokenSymbol"`
+			TokenUnitPrice       string `json:"tokenUnitPrice"`
+		} `json:"fromToken"`
+		FromTokenAmount    string `json:"fromTokenAmount"`
+		PriceImpactPercent string `json:"priceImpactPercent"`
+		Router             string `json:"router"`
+		SwapMode           string `json:"swapMode"`
+		ToToken            struct {
+			Decimal              string `json:"decimal"`
+			IsHoneyPot           bool   `json:"isHoneyPot"`
+			TaxRate              string `json:"taxRate"`
+			TokenContractAddress string `json:"tokenContractAddress"`
+			TokenSymbol          string `json:"tokenSymbol"`
+			TokenUnitPrice       string `json:"tokenUnitPrice"`
+		} `json:"toToken"`
+		ToTokenAmount string `json:"toTokenAmount"`
+		TradeFee      string `json:"tradeFee"`
+	} `json:"routerResult"`
+	Tx struct {
+		From             string `json:"from"`
+		MinReceiveAmount string `json:"minReceiveAmount"`
+		SlippagePercent  string `json:"slippagePercent"`
+		To               string `json:"to"`
+	} `json:"tx"`
+}
+
 // GasPriceRequest represents a request to get the current gas price for a specific chain.
 type GasPriceRequest struct {
 	ChainIndex string `json:"chainIndex"`
