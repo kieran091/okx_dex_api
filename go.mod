@@ -1,4 +1,4 @@
-module okx_dex_api
+module github.com/kieran091/okx_dex_api
 
 go 1.25
 
