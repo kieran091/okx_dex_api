@@ -23,6 +23,7 @@ type APIError struct {
 	JSON any
 }
 
+// Error returns a string representation of the error.
 func (e *APIError) Error() string {
 	if e == nil {
 		return "<nil>"
@@ -37,6 +38,18 @@ func (e *APIError) Error() string {
 		msg += " body: " + string(b)
 	}
 	return msg
+}
+
+// Unwrap returns the error itself.
+// implementation of the Wrapper interface.
+func (e *APIError) Unwrap() error {
+	return e
+}
+
+// Cause returns the error itself.
+// implementation of the Causer interface.
+func (e *APIError) Cause() error {
+	return e
 }
 
 // tryDecodeJSON fills e.JSON if body is valid JSON.
